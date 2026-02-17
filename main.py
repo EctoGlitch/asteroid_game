@@ -19,16 +19,13 @@ def main():
 
     running = True
     while running:
-        # Handle events
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
-        # Update game state
         dt = clock.tick(60) / 1000
         player.update(dt)
 
-        # Draw everything
         screen.fill("black")
         player.draw(screen)
         log_state()
