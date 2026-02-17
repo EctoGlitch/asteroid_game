@@ -17,18 +17,22 @@ def main():
     dt = 0
     player = Player((SCREEN_WIDTH / 2), SCREEN_HEIGHT / 2, PLAYER_RADIUS, 0)
 
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            return
+    running = True
+    while running:
+        # Handle events
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
 
-    while True:
+        # Update game state
+        dt = clock.tick(60) / 1000
+        player.update(dt)
+
+        # Draw everything
         screen.fill("black")
         player.draw(screen)
         log_state()
         pygame.display.flip()
-        clock.tick(60)
-        dt = clock.tick(60) / 1000
-        # print(dt)
     
 
     
