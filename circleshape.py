@@ -15,7 +15,8 @@ class CircleShape(pygame.sprite.Sprite):
         self.radius = radius
 
     def draw(self, screen):
-        pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
+        # Base class draw - should be overridden by subclasses
+        pass
 
     def update(self, dt):
         # Base class update - can be overridden by subclasses
@@ -50,6 +51,9 @@ class Player(CircleShape):
     
     def rotate(self, dt):
         self.rotation += PLAYER_TURN_SPEED * dt
+
+    def draw(self, screen):
+        pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
 
     def move(self, dt):
         unit_vector = pygame.Vector2(0, 1)
