@@ -2,7 +2,9 @@ import pygame
 
 from logger import log_state
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS
-from circleshape import CircleShape, Player
+from circleshape import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     pygame.init()
@@ -17,8 +19,15 @@ def main():
     dt = 0
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+
+
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = updatable
+    asteroid_field = AsteroidField()
     player = Player((SCREEN_WIDTH / 2), SCREEN_HEIGHT / 2, PLAYER_RADIUS, 0)
+    
 
 
     running = True
@@ -31,8 +40,12 @@ def main():
         updatable.update(dt)
 
         screen.fill("black")
+        print(f"Drawing {len(drawable)} drawable sprites and {len(asteroids)} asteroids")
         for sprite in drawable:
             sprite.draw(screen)
+        # Also draw asteroids specifically
+        for asteroid in asteroids:
+            asteroid.draw(screen)
         log_state()
         pygame.display.flip()
     
