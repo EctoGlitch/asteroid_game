@@ -1,7 +1,8 @@
 import pygame
 
 from logger import log_state
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_RADIUS
+from circleshape import CircleShape, Player
 
 def main():
     pygame.init()
@@ -14,17 +15,20 @@ def main():
 
     clock = pygame.time.Clock()
     dt = 0
+    player = Player((SCREEN_WIDTH / 2), SCREEN_HEIGHT / 2, PLAYER_RADIUS, 0)
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             return
 
     while True:
         screen.fill("black")
+        player.draw(screen)
         log_state()
         pygame.display.flip()
         clock.tick(60)
         dt = clock.tick(60) / 1000
-        print(dt)
+        # print(dt)
     
 
     
