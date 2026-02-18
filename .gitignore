@@ -11,3 +11,4 @@ wheels/
 
 # Don't commit the logs.
 game_state.jsonl
+game_events.jsonl
